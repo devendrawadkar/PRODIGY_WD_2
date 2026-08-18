@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chronos — a stopwatch web application with start, pause, reset and lap tracking, built using HTML, CSS and JavaScript." />
+  <title>Chronos — Stopwatch Web Application</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <a class="logo" href="./index.html">
+      <span class="logo-mark" aria-hidden="true">⏱</span>
+      <span class="logo-text">Chronos</span>
+    </a>
+
+    <button class="theme-toggle" id="themeToggle" type="button"
+            aria-label="Switch to light theme" title="Toggle theme">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro">
+      <span class="pill">Stopwatch</span>
+      <h1>Measure every <span class="gradient-text">millisecond</span>.</h1>
+      <p class="lede">
+        Start, pause and reset the timer, record lap times, and compare each split —
+        all in one page, with no libraries and no build step.
+      </p>
+    </section>
+
+    <!-- ============ STOPWATCH ============ -->
+    <section class="stopwatch card" aria-labelledby="swHeading">
+      <h2 class="sr-only" id="swHeading">Stopwatch</h2>
+
+      <div class="dial">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="110" />
+          <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="110" />
+        </svg>
+
+        <div class="readout">
+          <p class="time" id="display" role="timer" aria-live="off">
+            <span class="t-main" id="timeMain">00:00</span><span class="t-ms" id="timeMs">.00</span>
+          </p>
+          <p class="status" id="status">Ready</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="startPauseBtn" type="button" aria-keyshortcuts="Space">
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          <span class="btn-label" id="startPauseLabel">Start</span>
+        </button>
+        <button class="btn btn-ghost" id="lapBtn" type="button" disabled aria-keyshortcuts="L">
+          <span class="btn-icon" aria-hidden="true">⚑</span>
+          <span class="btn-label">Lap</span>
+        </button>
+        <button class="btn btn-ghost" id="resetBtn" type="button" disabled aria-keyshortcuts="R">
+          <span class="btn-icon" aria-hidden="true">↺</span>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+
+      <p class="hint">
+        Shortcuts — <kbd>Space</kbd> start / pause · <kbd>L</kbd> lap · <kbd>R</kbd> reset
+      </p>
+    </section>
+
+    <!-- ============ LAPS ============ -->
+    <section class="laps card" aria-labelledby="lapsHeading">
+      <div class="laps-head">
+        <h2 id="lapsHeading">Lap times <span class="count" id="lapCount">0</span></h2>
+        <button class="link-btn" id="copyBtn" type="button" disabled>Copy laps</button>
+      </div>
+
+      <div class="stats" id="stats" hidden>
+        <div class="stat">
+          <span class="stat-label">Fastest</span>
+          <span class="stat-value" id="statBest">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Slowest</span>
+          <span class="stat-value" id="statWorst">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Average</span>
+          <span class="stat-value" id="statAvg">—</span>
+        </div>
+      </div>
+
+      <p class="empty" id="lapEmpty">No laps recorded yet. Press <kbd>Lap</kbd> while the stopwatch runs.</p>
+
+      <div class="table-scroll">
+        <table class="lap-table" id="lapTable" hidden>
+          <caption class="sr-only">Recorded lap times, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Lap</th>
+              <th scope="col">Lap time</th>
+              <th scope="col">Total</th>
+              <th scope="col" class="col-diff">+/−</th>
+            </tr>
+          </thead>
+          <tbody id="lapBody"></tbody>
+        </table>
+      </div>
+
+      <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Stopwatch web application</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
